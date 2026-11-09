@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -19,56 +20,87 @@
 
         <form action="procesar.php" method="POST">
 
+            <!-- Nombre y apellidos -->
             <div class="grupo">
                 <label for="nombre">Nombre y apellidos:</label>
                 <input type="text" id="nombre" name="nombre" required>
             </div>
 
+            <!-- Correo electrónico -->
             <div class="grupo">
                 <label for="correo">Correo electrónico:</label>
                 <input type="email" id="correo" name="correo" required>
             </div>
 
+            <!-- Actividad -->
             <div class="grupo">
-                <label>Actividad:</label>
+                <label for="actividad">Actividad:</label>
 
-                <div class="seleccion-actividad">
-                    <label for="actividad">Selecciona una actividad:</label>
-                    <select id="actividad" name="actividad" required>
-                        <option value="robótica">Robótica</option>
-                        <option value="desarrollovideojuegos">Desarrollo de videojuegos</option>
-                        <option value="ciberseguridad">Ciberseguridad</option>
-                        <option value="impresion3d">Diseño e impresión 3D</option>
-                    </select>
-                </div>
+                <select id="actividad" name="actividad" required>
+                    <option value="">Selecciona una actividad</option>
+                    <option value="robotica">Robótica</option>
+                    <option value="desarrollovideojuegos">Desarrollo de videojuegos</option>
+                    <option value="ciberseguridad">Ciberseguridad</option>
+                    <option value="impresion3d">Diseño e impresión 3D</option>
+                </select>
             </div>
 
+            <!-- Turno -->
             <div class="grupo">
-                <input type="radio" id="turno" name="turno" value="mañana" required>
-                <label for="turno">Turno de mañana</label>
-                <input type="radio" id="turno" name="turno" value="tarde" required>
-                <label for="turno">Turno de tarde</label>
+
+                <p>Turno:</p>
+
+                <input type="radio" id="manana" name="turno"
+                       value="mañana" required>
+                <label for="manana">Mañana</label>
+
+                <input type="radio" id="tarde" name="turno"
+                       value="tarde">
+                <label for="tarde">Tarde</label>
+
             </div>
 
+            <!-- Material necesario -->
             <div class="opciones">
 
                 <p class="titulo-opciones">
-                    Recursos para las prácticas:
+                    Material necesario:
                 </p>
 
                 <label class="opcion" for="portatil">
-                    <input
-                        type="checkbox"
-                        id="portatil"
-                        name="portatil"
-                        value="true"
-                    >
-                    Dispongo de ordenador portátil propio.
+                    <input type="checkbox" id="portatil"
+                           name="material[]" value="portatil">
+                    Ordenador portátil
+                </label>
+
+                <label class="opcion" for="auriculares">
+                    <input type="checkbox" id="auriculares"
+                           name="material[]" value="auriculares">
+                    Auriculares
+                </label>
+
+                <label class="opcion" for="escritura">
+                    <input type="checkbox" id="escritura"
+                           name="material[]" value="escritura">
+                    Material de escritura
                 </label>
 
             </div>
 
+            <!-- Observaciones -->
+            <div class="grupo">
+
+                <label for="observaciones">Observaciones:</label>
+
+                <textarea id="observaciones"
+                          name="observaciones"
+                          rows="4"></textarea>
+
+            </div>
+
+            <!-- Botones -->
             <div class="botones">
+
                 <button type="submit" class="enviar">
                     Enviar formulario
                 </button>
@@ -76,13 +108,14 @@
                 <button type="reset" class="limpiar">
                     Limpiar
                 </button>
+
             </div>
 
         </form>
 
         <p class="nota">
             Los datos introducidos se enviarán al servidor mediante
-            el método GET.
+            el método POST.
         </p>
 
     </div>

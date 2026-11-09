@@ -1,34 +1,52 @@
+
 <?php
-// Recoger los datos enviados mediante GET
+// Recoger los datos enviados mediante POST
 $nombre = $_POST["nombre"] ?? "";
 $correo = $_POST["correo"] ?? "";
-$curso = $_POST["curso"] ?? "";
-$nivel = $_POST["nivel"] ?? "";
+$actividad = $_POST["actividad"] ?? "";
+$turno = $_POST["turno"] ?? "";
+$observaciones = $_POST["observaciones"] ?? "";
 
-// Las casillas no marcadas no se envían en el formulario
-$portatil = isset($_POST["portatil"]);
+// Recoger los materiales seleccionados
+$materiales = $_POST["material"] ?? [];
 
 // Evitar insertar directamente datos del usuario en el HTML
 function limpiar($dato) {
     return htmlspecialchars($dato, ENT_QUOTES, "UTF-8");
 }
 
-// Traducir el código del curso a un texto descriptivo
-$cursos = [
-    "ASIR" => "Administración de Sistemas Informáticos en Red",
-    "DAM"  => "Desarrollo de Aplicaciones Multiplataforma",
-    "DAW"  => "Desarrollo de Aplicaciones Web"
+// Traducir el código de la actividad a un texto descriptivo
+$actividades = [
+    "robotica" => "Robótica",
+    "desarrollovideojuegos" => "Desarrollo de videojuegos",
+    "ciberseguridad" => "Ciberseguridad",
+    "impresion3d" => "Diseño e impresión 3D"
 ];
 
-$nombreCurso = $cursos[$curso] ?? "No especificado";
+$nombreActividad = $actividades[$actividad] ?? "No especificada";
 
-// Traducir el nivel a un texto descriptivo
-$niveles = [
-    "1" => "Primero",
-    "2" => "Segundo"
+// Traducir el turno
+$turnos = [
+    "mañana" => "Mañana",
+    "tarde" => "Tarde"
 ];
 
-$nombreNivel = $niveles[$nivel] ?? "No especificado";
+$nombreTurno = $turnos[$turno] ?? "No especificado";
+
+// Traducir los materiales seleccionados
+$materialesDisponibles = [
+    "portatil" => "Ordenador portátil",
+    "auriculares" => "Auriculares",
+    "escritura" => "Material de escritura"
+];
+
+$materialesSeleccionados = [];
+
+foreach ($materiales as $material) {
+    if (isset($materialesDisponibles[$material])) {
+        $materialesSeleccionados[] = $materialesDisponibles[$material];
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -63,20 +81,31 @@ $nombreNivel = $niveles[$nivel] ?? "No especificado";
             </div>
 
             <div class="dato">
-                <span class="etiqueta">Ciclo formativo:</span>
-                <span><?= limpiar($nombreCurso) ?></span>
+                <span class="etiqueta">Actividad:</span>
+                <span><?= limpiar($nombreActividad) ?></span>
             </div>
 
             <div class="dato">
-                <span class="etiqueta">Curso:</span>
-                <span><?= limpiar($nombreNivel) ?></span>
+                <span class="etiqueta">Turno:</span>
+                <span><?= limpiar($nombreTurno) ?></span>
             </div>
 
             <div class="dato">
-                <span class="etiqueta">Ordenador portátil propio:</span>
+                <span class="etiqueta">Material necesario:</span>
                 <span>
-                    <?= $portatil ? "Sí" : "No" ?>
+                    <?php
+                    if (count($materialesSeleccionados) > 0) {
+                        echo limpiar(implode(", ", $materialesSeleccionados));
+                    } else {
+                        echo "Ninguno";
+                    }
+                    ?>
                 </span>
+            </div>
+
+            <div class="dato">
+                <span class="etiqueta">Observaciones:</span>
+                <span><?= limpiar($observaciones) ?></span>
             </div>
 
         </div>
