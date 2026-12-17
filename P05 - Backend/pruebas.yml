@@ -1,0 +1,7 @@
+# Aquí va el archivo de pruebas configuradas en Bruno 
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    exportedAt: '2026-12-11T15:31:26.892Z'
+    exportedUsing: Bruno
